@@ -63,3 +63,21 @@ Windows Registry Editor Version 5.00
 ;Toggles the Adobe Send and Track plugin for Outlook
 "bAdobeSendPluginToggle"=dword:00000000
 ```
+
+MSI Product-Code for Detection: 
+``
+{AC76BA86-7AD7-1033-7B44-AC0F074E4100}
+``
+
+Disable Update Task
+Detection PS:
+``if(Get-Process armsvc -ea SilentlyContinue) { $true } else { $false } ``
+
+Remediation PS:
+```
+Get-Process armsvc -ea SilentlyContinue | Stop-Process -Force;
+Get-Process adobeARM -ea SilentlyContinue | Stop-Process -Force;
+Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' -Name 'Adobe ARM'  -ea SilentlyContinue
+Get-ScheduledTask "Adobe Acrobat Update Task" | Disable-ScheduledTask
+Set-Service AdobeARMService -StartupType Disabled
+```
