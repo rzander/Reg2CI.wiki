@@ -14,4 +14,8 @@
 
 ;No SubKeys
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned]
+
+;hex(0)
+[HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\AutoDiscover\RedirectServers]
+"autodiscover.customer.com"=hex(0):
 ```
